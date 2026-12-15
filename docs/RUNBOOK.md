@@ -40,6 +40,7 @@ point-in-time recovery) once the project exists.
       APPLE certificate and dates, backup reviewer and limits, sender domain, retention schedule).
 - [ ] Authority names replaced with the official names and links (Settings, Setup).
 - [ ] SPF, DKIM and DMARC pass for the sender domain before `REMINDERS_ENABLED=true`.
+- [ ] Test mode is off: `TEST_MODE` removed from Vercel and the site redeployed; the sign-in page shows.
 - [ ] The director signs the production go-live record.
 - [ ] `docs/BLUEPRINT.md` is committed and checked against the build.
 - [ ] `pnpm db:test` and `pnpm test:e2e` re-run against the hosted development project.

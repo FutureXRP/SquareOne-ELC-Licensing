@@ -67,6 +67,16 @@ the local keys to `.env.supabase-local`. To use the app by hand against it, copy
   parity test between the SQL views and the TypeScript functions.
 - `pnpm test:e2e`: the BUILD.md acceptance tests in a browser, one login per role.
 
+## Test mode (no sign-in)
+
+For trying the app before users are set up. Set `TEST_MODE=true` in Vercel (with the Supabase
+settings of a **development** project loaded with `2-seed.sql`) and redeploy. Visitors go straight
+in as a synthetic test director, and a banner at the top switches between Director, Admin support,
+Educator, Classroom reviewer and Auditor. The test accounts are created on first use.
+
+Test mode refuses any database that was not loaded with the synthetic seed. Anyone with the link
+can use the site while it is on, so remove `TEST_MODE` and redeploy before adding real users.
+
 ## Connect a hosted Supabase project
 
 Use separate Supabase projects for development and production.

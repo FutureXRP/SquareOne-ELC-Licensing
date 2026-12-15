@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/database.types";
 import { isSupabaseConfigured, publicEnv } from "@/lib/env";
+import { isTestMode } from "@/lib/test-mode";
 
 const PUBLIC_PATHS = ["/login", "/auth"];
 
@@ -43,6 +44,13 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   } = await supabase.auth.getUser();
 
   if (!user && !isPublicPath(pathname)) {
+    if (isTestMode()) {
+      // Test mode: no sign-in page; open the app as the test director.
+      const url = new URL("/auth/test", request.url);
+      url.searchParams.set("as", "director");
+      url.searchParams.set("next", pathname + request.nextUrl.search);
+      return redirectKeepingCookies(url, response);
+    }
     return redirectKeepingCookies(new URL("/login", request.url), response);
   }
   if (user && pathname === "/login") {
