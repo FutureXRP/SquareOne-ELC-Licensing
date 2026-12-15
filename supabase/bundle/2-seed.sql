@@ -111,3 +111,5 @@ select s.id, 'Synthetic course A', 'Synthetic provider', date '2026-03-14', 120,
        '80000000-0000-4000-8000-000000000001'
 from public.staff s
 where s.employee_code in ('SYN-003', 'SYN-004', 'SYN-005');
+insert into public.settings (key, value) values ('test_mode_allowed', 'true'::jsonb)
+on conflict (key) do update set value = excluded.value;

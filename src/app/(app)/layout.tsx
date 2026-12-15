@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { MainNav } from "@/components/layout/MainNav";
+import { TestModeBanner } from "@/components/layout/TestModeBanner";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { READINESS_DISCLAIMER } from "@/lib/domain/readiness";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
+      <Suspense fallback={null}>
+        <TestModeBanner />
+      </Suspense>
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 pt-3">
           <Link href="/" className="text-base font-semibold">
